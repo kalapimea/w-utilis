@@ -27,7 +27,7 @@ def generate_classes():
     print("Succesfully configured classes.json!")
 
 def generate_classes_custom():
-    if input("do you want to use your own list of subjects instead of the predifined one (yes/no): ").lower == "yes":
+    if input("do you want to use your own list of subjects instead of the predifined one (yes/no): ").lower() == "no":
         classes = ["math", "chemistry", "history", "religion", "physics", "english", "swedish", "german", "finnish", "biology", "geography", "health-education"]
     else:
         classes = []
