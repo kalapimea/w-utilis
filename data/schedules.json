@@ -1,0 +1,32 @@
+{
+    "monday": [
+        "math",
+        "chemistry",
+        "history",
+        "history"
+    ],
+    "tuesday": [
+        "pe",
+        "religion",
+        "finnish",
+        "english"
+    ],
+    "wednesday": [
+        "swedish",
+        "physics",
+        "physics",
+        "chemistry"
+    ],
+    "thursday": [
+        "history",
+        "finnish",
+        "finnish",
+        "math"
+    ],
+    "friday": [
+        "math",
+        "math",
+        "history",
+        "pe"
+    ]
+}
