@@ -143,3 +143,10 @@ def generate_custom():
         json.dump(schedule, f, indent=4)
     
     print("Succesfully generated custom config!")
+
+
+if __name__ == "__main__":
+    if input("Do you want to use default generation?: ").lower in ("yes", "y"):
+        generate_default()
+    else:
+        generate_custom()
