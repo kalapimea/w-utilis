@@ -1,16 +1,127 @@
 import json
 
 schedule = {
-    "monday": ["math", "chemistry", "history", "history"],
-    "tuesday": ["pe", "religion", "finnish", "english"],
-    "wednesday": ["swedish", "physics", "physics", "chemistry"],
-    "thursday": ["history", "finnish", "finnish", "math"],
-    "friday": ["math", "math", "history", "pe"]
+    "monday": [
+        {
+            "class": "math",
+            "start": "08:15",
+            "end": "09:30"
+        },
+        {
+            "class": "english",
+            "start": "09:45",
+            "end": "11:00"
+        },
+        {
+            "class": "physics",
+            "start": "11:30",
+            "end": "12:45"
+        },
+        {
+            "class": "swedish",
+            "start": "13:00",
+            "end": "14:15"
+        }
+    ],
+    "tuesday": [
+        {
+            "class": "chemistry",
+            "start": "08:15",
+            "end": "09:30"
+        },
+        {
+            "class": "history",
+            "start": "09:45",
+            "end": "11:00"
+        },
+        {
+            "class": "biology",
+            "start": "11:30",
+            "end": "12:45"
+        },
+        {
+            "class": "german",
+            "start": "13:00",
+            "end": "14:15"
+        }
+    ],
+    "wednesday": [
+        {
+            "class": "finnish",
+            "start": "08:15",
+            "end": "09:30"
+        },
+        {
+            "class": "geography",
+            "start": "09:45",
+            "end": "11:00"
+        },
+        {
+            "class": "religion",
+            "start": "11:30",
+            "end": "12:45"
+        },
+        {
+            "class": "math",
+            "start": "13:00",
+            "end": "14:15"
+        }
+    ],
+    "thursday": [
+        {
+            "class": "english",
+            "start": "08:15",
+            "end": "09:30"
+        },
+        {
+            "class": "physics",
+            "start": "09:45",
+            "end": "11:00"
+        },
+        {
+            "class": "chemistry",
+            "start": "11:30",
+            "end": "12:45"
+        },
+        {
+            "class": "health-education",
+            "start": "13:00",
+            "end": "14:15"
+        }
+    ],
+    "friday": [
+        {
+            "class": "history",
+            "start": "08:15",
+            "end": "09:30"
+        },
+        {
+            "class": "biology",
+            "start": "09:45",
+            "end": "11:00"
+        },
+        {
+            "class": "finnish",
+            "start": "11:30",
+            "end": "12:45"
+        },
+        {
+            "class": "geography",
+            "start": "13:00",
+            "end": "14:15"
+        }
+    ]
 }
 
 
 
-def config_custom():
+
+def generate_default():
+    with open("data/schedules.json", "w") as f:
+        json.dump(schedule, f, indent=4)
+    print("Succesfully generated default!")
+
+def generate_custom():
     schedule = {
         "monday": [],
         "tuesday": [],
@@ -18,42 +129,17 @@ def config_custom():
         "thursday": [],
         "friday": []
     }
-    
+
     for day in schedule:
-        amount = int(input("how many classes do you have on {day}: "))
-
-    for i in range(amount):
-        schedule[day].append(input(f"class {i+1}: "))
-
-    with open("data/schedules.json", "w") as f:
-        json.dump(schedule, f, indent=4)
-
-    print("succesfully generated!")
-
-
-def config_default():
-    schedule = {
-        "monday": ["math", "chemistry", "history", "history"],
-        "tuesday": ["pe", "religion", "finnish", "english"],
-        "wednesday": ["swedish", "physics", "physics", "chemistry"],
-        "thursday": ["history", "finnish", "finnish", "math"],
-        "friday": ["math", "math", "history", "pe"]
-    }
-
-    with open("data/schedules.json", "w") as f:
-        json.dump(schedule, f, indent=4)
-
-    print("succesfully generated defaults!")
-
-
-if input("do you want a custom config (add your own classes): ").lower() == "yes":
-    config_custom()
-else:
-    config_default()
-
-if __name__ == "__main__":
+        for i in range(int(input(f"How many classes do you have on {day}: "))):
+            class_entry = {
+                "class": input(f"What is class number {i+1} of {day}: "),
+                "start": input(f"When does the class start (HH:MM): "),
+                "end": input(f"When does it end (HH:MM): ")
+            }
+            schedule[day].append(class_entry)
     
-    if input("do you want a custom config (add your own classes): ").lower() == "yes":
-        config_custom()
-    else:
-        config_default()
+    with open("data/schedules.json", "w") as f:
+        json.dump(schedule, f, indent=4)
+    
+    print("Succesfully generated custom config!")
