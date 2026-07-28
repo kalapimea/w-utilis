@@ -1,117 +1,7 @@
 import json
 
-schedule = {
-    "monday": [
-        {
-            "class": "math",
-            "start": "08:15",
-            "end": "09:30"
-        },
-        {
-            "class": "english",
-            "start": "09:45",
-            "end": "11:00"
-        },
-        {
-            "class": "physics",
-            "start": "11:30",
-            "end": "12:45"
-        },
-        {
-            "class": "swedish",
-            "start": "13:00",
-            "end": "14:15"
-        }
-    ],
-    "tuesday": [
-        {
-            "class": "chemistry",
-            "start": "08:15",
-            "end": "09:30"
-        },
-        {
-            "class": "history",
-            "start": "09:45",
-            "end": "11:00"
-        },
-        {
-            "class": "biology",
-            "start": "11:30",
-            "end": "12:45"
-        },
-        {
-            "class": "german",
-            "start": "13:00",
-            "end": "14:15"
-        }
-    ],
-    "wednesday": [
-        {
-            "class": "finnish",
-            "start": "08:15",
-            "end": "09:30"
-        },
-        {
-            "class": "geography",
-            "start": "09:45",
-            "end": "11:00"
-        },
-        {
-            "class": "religion",
-            "start": "11:30",
-            "end": "12:45"
-        },
-        {
-            "class": "math",
-            "start": "13:00",
-            "end": "14:15"
-        }
-    ],
-    "thursday": [
-        {
-            "class": "english",
-            "start": "08:15",
-            "end": "09:30"
-        },
-        {
-            "class": "physics",
-            "start": "09:45",
-            "end": "11:00"
-        },
-        {
-            "class": "chemistry",
-            "start": "11:30",
-            "end": "12:45"
-        },
-        {
-            "class": "health-education",
-            "start": "13:00",
-            "end": "14:15"
-        }
-    ],
-    "friday": [
-        {
-            "class": "history",
-            "start": "08:15",
-            "end": "09:30"
-        },
-        {
-            "class": "biology",
-            "start": "09:45",
-            "end": "11:00"
-        },
-        {
-            "class": "finnish",
-            "start": "11:30",
-            "end": "12:45"
-        },
-        {
-            "class": "geography",
-            "start": "13:00",
-            "end": "14:15"
-        }
-    ]
-}
+with open("data/schedules_default.json", "r") as f:  #load default schedule from different file to save lines of code in this script
+    schedule = json.load(f)
 
 
 
@@ -146,7 +36,9 @@ def generate_custom():
 
 
 if __name__ == "__main__":
-    if input("Do you want to use default generation?: ").lower in ("yes", "y"):
-        generate_default()
-    else:
-        generate_custom()
+   user_input = input("Do you want to use default generation: ").lower()
+
+   if user_input == "yes" or user_input == "y":
+       generate_default()
+   else:
+       generate_custom()
